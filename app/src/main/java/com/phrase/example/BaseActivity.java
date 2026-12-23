@@ -12,6 +12,6 @@ public class BaseActivity extends AppCompatActivity {
     @NonNull
     @Override
     public AppCompatDelegate getDelegate() {
-        return Phrase.getDelegate(this, super.getDelegate());
+        return Phrase.getDelegate(super.getDelegate());
     }
 }
