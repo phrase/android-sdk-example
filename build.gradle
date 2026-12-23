@@ -2,7 +2,7 @@
 
 buildscript {
 
-    ext.kotlin_version = '1.8.22'
+    ext.kotlin_version = '2.5.0'
 
     repositories {
         google()
@@ -11,7 +11,8 @@ buildscript {
 
     dependencies {
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-        classpath 'com.android.tools.build:gradle:8.2.0'
+        classpath 'com.android.tools.build:gradle:9.5.3'
+        classpath "org.jetbrains.kotlin:compose-compiler-gradle-plugin:$kotlin_version"
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
     }
@@ -24,12 +25,12 @@ allprojects {
         mavenCentral()
 
         maven {
-            name "s3"
-            url "https://maven.download.phrase.com"
+            name = "s3"
+            url = "https://maven.download.phrase.com"
         }
     }
 }
 
-task clean(type: Delete) {
-    delete rootProject.buildDir
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
 }
